@@ -1,0 +1,13 @@
+{
+  "contract": 1,
+  "id": "message-info",
+  "name": "Message Info",
+  "description": "Shows what Telegram tells a bot about you, or about the writer of a message that you forward.",
+  "version": "1.0.0",
+  "access": ["owner"],
+  "setup": [],
+  "websites": [],
+  "stores": [],
+  "schedules": {},
+  "reads_all_messages": false
+}

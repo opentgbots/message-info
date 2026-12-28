@@ -1,0 +1,13 @@
+{
+  "name": "message-info",
+  "description": "A Telegram bot that shows what Telegram tells a bot about the writer of a message",
+  "homepage": "https://github.com/opentgbots/message-info",
+  "repository": { "type": "git", "url": "git+https://github.com/opentgbots/message-info.git" },
+  "private": true,
+  "license": "AGPL-3.0-or-later",
+  "type": "module",
+  "engines": { "node": ">=22.15" },
+  "scripts": {
+    "test": "node --test \"tests/*.test.mjs\""
+  }
+}
