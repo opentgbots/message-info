@@ -7,6 +7,7 @@ username, the language of your app and the date. Forward it somebody else's mess
 writer.
 
 - **Your own copy.** The bot runs in your own free Cloudflare account and answers only you.
+- **English and Italian.** The bot answers in Italian if your Telegram app is set to Italian, and otherwise in English.
 - **It stores nothing that you send.** The only thing kept is what every [OpenTgBots](https://github.com/opentgbots) bot needs: the
   Telegram number of its owner, and for two days the numbers of the messages it has handled, but not their text.
 - **It asks nobody else.** It shows only what Telegram sends along with your message, and looks nothing up.
@@ -25,6 +26,8 @@ a computer: see [the steps](https://github.com/opentgbots/app/blob/main/docs/INS
 | `tgcloud/lib/info.js` | Finds out whom a message is about, and what Telegram tells about them |
 | `tgcloud/lib/answer.js` | Puts the answer together, with the button for picking a person |
 | `tgcloud/lib/texts.js` | Everything the bot says |
+| `tgcloud/lib/texts-it.js` | The same in Italian |
+| `tgcloud/lib/language.js` | Picks the language of the person's Telegram app. Here you add another one |
 | `tests/` | Tests that run without Telegram |
 
 ## Limits

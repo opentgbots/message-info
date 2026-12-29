@@ -1,7 +1,7 @@
 /** Puts the answer to a message together: the text, and the button for picking a person if it is needed. */
 
 import { readMessage } from './info.js';
-import { LABELS, PICK, PICK_BUTTON, TITLES, greeting } from './texts.js';
+import { textsFor } from './language.js';
 
 /**
  * We send texts with a few marks from HTML, the language of web pages: https://core.telegram.org/bots/api#html-style
@@ -25,12 +25,12 @@ function date(seconds) {
   return `<tg-time unix="${seconds}" format="Dt">${day} ${time.slice(0, 5)} UTC</tg-time>`;
 }
 
-/** How each kind of fact is written. Whatever isn't listed here is shown as it is. */
+/** How each kind of fact is written. Whatever isn't listed here is shown as it is. The second value is the word for "yes". */
 const WRITE = {
   id: copyable,
   username: (name) => `@${plain(name)}`, // Telegram turns this into a link to the person, group or channel
-  bot: () => 'yes',
-  premium: () => 'yes',
+  bot: (_, yes) => yes,
+  premium: (_, yes) => yes,
   date,
 };
 
@@ -39,9 +39,9 @@ const WRITE = {
  * a message with `users_shared`. Without the last two lines of the request, Telegram would tell only the number.
  * https://core.telegram.org/bots/api#keyboardbuttonrequestusers
  */
-const PICK_KEYBOARD = {
+const pickKeyboard = (text) => ({
   keyboard: [[{
-    text: PICK_BUTTON,
+    text,
     request_users: {
       request_id: 1, // Telegram wants a number for every such button. We have only one
       user_is_bot: false, // show only people
@@ -51,7 +51,7 @@ const PICK_KEYBOARD = {
   }]],
   resize_keyboard: true, // as small as one button needs
   one_time_keyboard: true, // makes room for the normal keyboard after it was pressed
-};
+});
 
 /**
  * Answer a message.
@@ -61,12 +61,14 @@ const PICK_KEYBOARD = {
  */
 export function answer(message) {
   const { about, facts } = readMessage(message);
+  // The language of the owner, who reads the answer, and not of whoever wrote a forwarded message.
+  const { LABELS, PICK, PICK_BUTTON, TITLES, YES, greeting } = textsFor(message.from);
   const settings = {
     parse_mode: 'HTML',
     // Somebody may have a web address as their name. Telegram shouldn't show a preview of that website.
     link_preview_options: { is_disabled: true },
     // Our button stays until it is taken away. So every answer that doesn't need it takes it away.
-    reply_markup: about === 'hidden' ? PICK_KEYBOARD : { remove_keyboard: true },
+    reply_markup: about === 'hidden' ? pickKeyboard(PICK_BUTTON) : { remove_keyboard: true },
   };
 
   // Telegram sends "/start" when someone presses the Start button. Any other command, such as "/help", gets the same answer. If
@@ -76,7 +78,7 @@ export function answer(message) {
   // Go through the labels, because they have the right order. What Telegram didn't send is empty and gets no line. Neither does
   // "Is a bot" for people, where Telegram sends `false`.
   const lines = Object.keys(LABELS).filter((fact) => facts[fact])
-    .map((fact) => `${LABELS[fact]}: ${(WRITE[fact] ?? plain)(facts[fact])}`);
+    .map((fact) => `${LABELS[fact]}: ${(WRITE[fact] ?? plain)(facts[fact], YES)}`);
   const parts = [TITLES[about], lines.join('\n'), about === 'hidden' ? PICK : ''];
   return { ...settings, text: parts.filter(Boolean).join('\n\n') };
 }

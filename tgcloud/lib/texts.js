@@ -28,6 +28,8 @@ export const LABELS = {
   post: 'Number of the post',
   date: 'Written',
 };
+/** What stands behind "Is a bot" and "Telegram Premium". If it isn't so, the line is left out. */
+export const YES = 'yes';
 
 /** The answer about somebody who hides their account ends with this, above the button. */
 export const PICK = 'Do you have a chat with this person? Then press the button below and pick them, and I can tell you more.';
